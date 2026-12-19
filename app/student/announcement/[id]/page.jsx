@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { getCommunityData } from "../../../../lib/community-data";
 
-export default function AnnouncementDetailsPage() {
+function AnnouncementDetailsContent() {
   const params = useParams();
   const router = useRouter();
 
@@ -257,5 +257,13 @@ export default function AnnouncementDetailsPage() {
         }
       `}</style>
     </main>
+  );
+}
+
+export default function AnnouncementDetailsPage() {
+  return (
+    <Suspense fallback={<main className="page">Loading announcement...</main>}>
+      <AnnouncementDetailsContent />
+    </Suspense>
   );
 }
