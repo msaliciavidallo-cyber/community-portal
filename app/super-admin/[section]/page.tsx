@@ -1,7 +1,8 @@
+import { Suspense } from "react";
 import ManagementPanel from "../../../components/management-panel";
 import DashboardSection from "../../../components/dashboard-section";
 
-export default async function SuperAdminSectionPage({
+async function SuperAdminSectionContent({
   params,
 }: {
   params: Promise<{ section: string }>;
@@ -17,4 +18,18 @@ export default async function SuperAdminSectionPage({
   }
 
   return <DashboardSection role="super-admin" section={section} />;
+}
+
+export default function SuperAdminSectionPage({
+  params,
+}: {
+  params: Promise<{ section: string }>;
+}) {
+  return (
+    <Suspense
+      fallback={<div className="p-6">Loading Super Admin section...</div>}
+    >
+      <SuperAdminSectionContent params={params} />
+    </Suspense>
+  );
 }
